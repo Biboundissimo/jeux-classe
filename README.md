@@ -13,6 +13,7 @@ semaine-8.html              jeux de la semaine 8
 semaine-9.html              jeux de la semaine 9
 semaine-10.html             jeux de la semaine 10
 semaine-11.html             jeux de la semaine 11
+semaine-12.html             jeux de la semaine 12
 css/commun.css              styles communs
 js/commun.js                voix, bruitages, glisser-déposer
 js/jeu-tri.js               moteur réutilisable « ranger des images dans des cases »
@@ -65,6 +66,11 @@ jeux/lettres-desordre-s11-1/ semaine 11 : la chaise, une maîtresse, une maison,
 jeux/lettres-desordre-s11-2/ semaine 11 : elle aime, un aigle, jamais, demain (phrases lues pour les mots abstraits)
 jeux/mots-meles-s11/        semaine 11 : mots mêlés avec les 8 mots de la dictée
 jeux/mots-croises-s11/      semaine 11 : mots croisés avec les 8 mots de la dictée
+jeux/an-am/                 semaine 12 : jeu « an ou am ? » (photo + mot à trou, option trous: true du moteur de tri)
+jeux/lettres-desordre-s12-1/ semaine 12 : le tambour, la lampe, une orange, une plante
+jeux/lettres-desordre-s12-2/ semaine 12 : une chanson, il chante, il est grand, il mange
+jeux/mots-meles-s12/        semaine 12 : mots mêlés avec les 8 mots de la dictée
+jeux/mots-croises-s12/      semaine 12 : mots croisés avec les 8 mots de la dictée
 credits.html                auteurs et licences des photos
 ```
 

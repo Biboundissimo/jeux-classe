@@ -13,6 +13,8 @@
  *   lecture: true   (facultatif) jeu de LECTURE : la carte montre seulement le mot écrit (pas de photo), sans le lire ;
  *                   l'enfant le lit et le range ; la photo apparaît dans la vignette rangée (touchée : le mot est lu).
  *   (variante de case : { id: 'a', entendu: '[a]', couleur: ... } affiche seulement une oreille et le son entendu)
+ *   trous: true   (facultatif) sous la photo, le mot est écrit avec un trou : { mot: 'la lampe', trou: 'la l__pe', ... }
+ *                 (les « __ » deviennent une case vide) ; l'enfant range la photo selon ce qui manque (ex. an ou am).
  * }
  */
 function lancerJeuTri(config) {
@@ -36,6 +38,8 @@ function lancerJeuTri(config) {
   const accueil = config.accueil || '../../index.html';
   // Jeu de lecture : le mot est écrit sur la carte, sans bouton pour l'écouter.
   const lecture = !!config.lecture;
+  // Mot à trou sous la photo (ex. « la l__pe ») : l'enfant choisit ce qui manque.
+  const trous = !!config.trous;
   document.body.innerHTML = `
     <div class="jeu">
       <header class="bandeau">
@@ -46,7 +50,7 @@ function lancerJeuTri(config) {
 
       <main class="scene">
         <div class="emplacement-carte">
-          <div class="carte${lecture ? ' carte-lecture' : ''}" aria-live="polite">${lecture ? '<div class="mot-carte"></div>' : '<img alt="">'}</div>
+          <div class="carte${lecture ? ' carte-lecture' : trous ? ' carte-trou' : ''}" aria-live="polite">${lecture ? '<div class="mot-carte"></div>' : '<img alt="">' + (trous ? '<div class="mot-trou"></div>' : '')}</div>
           ${lecture ? '' : `<button class="bouton-son" aria-label="Réécouter le mot">${ICONE_SON}</button>`}
         </div>
       </main>
@@ -153,6 +157,7 @@ function lancerJeuTri(config) {
     else {
       imageCarte.src = config.dossierImages + m.image;
       imageCarte.alt = m.mot;
+      if (trous) $('.mot-trou').innerHTML = m.trou.replace('__', '<span class="trou"></span>');
     }
     carte.classList.remove('bloque', 'partie');
     carte.style.transition = 'none';
