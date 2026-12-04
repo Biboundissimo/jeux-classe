@@ -3,6 +3,7 @@
  * an et am se disent pareil ([an]) : on ne peut pas choisir à l'oreille.
  * Sous la photo, le mot est écrit avec un trou (« la l__pe ») : l'enfant regarde la lettre
  * qui vient après le trou. Règle de la fiche : devant m, b, p, an s'écrit am.
+ * 23 mots : un par élève de la classe, pour que chacun passe au tableau.
  * Chaque mot ne contient qu'un seul an ou am (pas de « ambulance » ; « pantalon » oui : « al » ne fait pas [an]).
  * Photos : Wikimedia Commons (auteurs et licences dans credits.html à la racine du site).
  *
@@ -31,6 +32,11 @@ lancerJeuTri({
     { mot: 'un gant',       trou: 'un g__t',       image: 'gant.jpg',       case: 'an' },
     { mot: 'une branche',   trou: 'une br__che',   image: 'branche.jpg',    case: 'an' },
     { mot: 'un manteau',    trou: 'un m__teau',    image: 'manteau.jpg',    case: 'an' },
+    { mot: 'le toucan',     trou: 'le touc__',     image: '../animaux/toucan.jpg', case: 'an' },
+    { mot: 'un kangourou',  trou: 'un k__gourou',  image: 'kangourou.jpg',  case: 'an' },
+    { mot: 'un volcan',     trou: 'un volc__',     image: 'volcan.jpg',     case: 'an' },
+    { mot: 'un pélican',    trou: 'un pélic__',    image: 'pelican.jpg',    case: 'an' },
+    { mot: 'un ruban',      trou: 'un rub__',      image: 'ruban.png',      case: 'an' },
     // am : devant m, b, p
     { mot: 'la lampe',      trou: 'la l__pe',      image: 'lampe.jpg',      case: 'am' },
     { mot: 'la chambre',    trou: 'la ch__bre',    image: 'chambre.jpg',    case: 'am' },
@@ -39,5 +45,9 @@ lancerJeuTri({
     { mot: 'une framboise', trou: 'une fr__boise', image: 'framboise.jpg',  case: 'am' },
     { mot: 'une ampoule',   trou: 'une __poule',   image: 'ampoule.jpg',    case: 'am' },
     { mot: 'du jambon',     trou: 'du j__bon',     image: 'jambon.jpg',     case: 'am' },
+    { mot: 'un champ',      trou: 'un ch__p',      image: 'champ.jpg',      case: 'am' },
+    { mot: 'un trampoline', trou: 'un tr__poline', image: 'trampoline.png', case: 'am' },
+    { mot: 'un pamplemousse', trou: 'un p__plemousse', image: 'pamplemousse.jpg', case: 'am' },
+    { mot: 'un lampadaire', trou: 'un l__padaire', image: 'lampadaire.jpg', case: 'am' },
   ],
 });

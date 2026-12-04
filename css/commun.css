@@ -138,8 +138,9 @@ button { font-family: inherit; }
 .carte-lecture { aspect-ratio: 2 / 1; width: min(60vh, 70vw, 460px); padding: 12px 20px; }
 .mot-carte { font-size: clamp(2.2rem, 7vh, 3.6rem); font-weight: 700; line-height: 1.1; text-align: center; }
 /* Photo + mot à trou (ex. « la l__pe ») : l'enfant range selon les lettres qui manquent */
-.carte-trou { aspect-ratio: 1 / 1; grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
-.mot-trou { font-size: clamp(1.6rem, 5vh, 2.4rem); font-weight: 700; line-height: 1.1; text-align: center; white-space: nowrap; }
+.carte-trou { aspect-ratio: 1 / 1; grid-template-rows: minmax(0, 1fr) auto; gap: 6px; container-type: inline-size; }
+/* Taille liée à la largeur de la carte (cqi) : « un p__plemousse » tient aussi sur petit écran */
+.mot-trou { font-size: min(2.4rem, 5vh, 9cqi); font-weight: 700; line-height: 1.1; text-align: center; white-space: nowrap; }
 .mot-trou .trou {
   display: inline-block; width: 1.6em; height: 1em; margin: 0 0.08em; vertical-align: -0.1em;
   border: 3px dashed var(--orange); border-radius: 8px; background: #fff8e8;
