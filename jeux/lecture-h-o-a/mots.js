@@ -10,7 +10,8 @@
  *   le mot est donc écrit, sans voix, l'enfant le lit et le range ; la photo apparaît une fois rangé.
  * (Le dossier s'appelle lecture-h-o-a : ne pas le renommer, les paperboards de la maîtresse y renvoient.)
  * Manche du h : chaque case montre la lettre, puis l'oreille et le son (comme en semaine 7).
- * Manches du o et du a : les cases montrent seulement le son entendu.
+ * Manche du o : les cases montrent seulement l'écriture (o, ou, oi, oin), sans transcription phonétique.
+ * Manche du a : les cases montrent seulement le son entendu.
  * Dans une manche, chaque mot ne fait entendre qu'un seul des sons de ses cases.
  * Attention aux petits mots dans la manche du a : « la » fait entendre [a], « un » presque [in]
  * → on écrit le, une, du.
@@ -43,12 +44,12 @@ lancerJeuTri({
     },
     {
       nom: 'La lettre o',
-      consigne: "Écoute bien le mot : entends-tu [o], [ou], [oua] ou [ouin] ?",
+      consigne: "Écoute bien le mot : faut-il écrire o, ou, oi ou oin ?",
       cases: [
-        { id: 'o',   entendu: '[o]',    couleur: '#3a86ff' },
-        { id: 'ou',  entendu: '[ou]',   couleur: '#e76f51' },
-        { id: 'oi',  entendu: '[oua]',  couleur: '#9b5de5' },
-        { id: 'oin', entendu: '[ouin]', couleur: '#2a9d8f' },
+        { id: 'o',   lettre: 'o',   couleur: '#3a86ff' },
+        { id: 'ou',  lettre: 'ou',  couleur: '#e76f51' },
+        { id: 'oi',  lettre: 'oi',  couleur: '#9b5de5' },
+        { id: 'oin', lettre: 'oin', couleur: '#2a9d8f' },
       ],
       mots: [
         { mot: 'une moto',  image: 'moto.jpg',  case: 'o' },

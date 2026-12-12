@@ -16,6 +16,7 @@
  *   trous: true   (facultatif) sous la photo, le mot est écrit avec un trou : { mot: 'la lampe', trou: 'la l__pe', ... }
  *                 (les « __ » deviennent une case vide) ; l'enfant range la photo selon ce qui manque (ex. an ou am).
  *   (variante de case : { id: 'h', entendu: null, ... } affiche une oreille barrée : on n'entend rien)
+ *   (variante de case : { id: 'ou', lettre: 'ou', couleur: ... } sans etiquette : seulement la lettre, dans un cadre)
  *   manches: [ { nom: 'La lettre h', consigne: '…', cases: [...], mots: [...], lecture: true } , ... ]
  *                 (facultatif, à la place de cases et mots) : la partie enchaîne plusieurs manches,
  *                 chacune avec ses propres cases (et, si on veut, son propre mode lecture ou écoute) ;
@@ -146,7 +147,10 @@ function lancerJeuTri(config) {
            ${iconeOreille(!c.prononce)}
            ${c.prononce ? `<span class="son-entendu">${c.prononce}</span>` : ''}
          </div>`
-      : `<div class="titre-case"><span>${c.etiquette}</span><strong>${c.lettre}</strong></div>`;
+      : c.etiquette
+      ? `<div class="titre-case"><span>${c.etiquette}</span><strong>${c.lettre}</strong></div>`
+      // seulement la lettre, dans son cadre (ex. « ou »), sans oreille ni son entendu
+      : `<div class="titre-case"><strong class="carte-lettre">${c.lettre}</strong></div>`;
     el.innerHTML = `${titre}<div class="contenu"></div>`;
     $('.cases').appendChild(el);
     return { ...c, el, contenu: el.querySelector('.contenu') };
