@@ -16,9 +16,10 @@
  *   trous: true   (facultatif) sous la photo, le mot est écrit avec un trou : { mot: 'la lampe', trou: 'la l__pe', ... }
  *                 (les « __ » deviennent une case vide) ; l'enfant range la photo selon ce qui manque (ex. an ou am).
  *   (variante de case : { id: 'h', entendu: null, ... } affiche une oreille barrée : on n'entend rien)
- *   manches: [ { nom: 'La lettre h', consigne: '…', cases: [...], mots: [...] }, ... ]
+ *   manches: [ { nom: 'La lettre h', consigne: '…', cases: [...], mots: [...], lecture: true } , ... ]
  *                 (facultatif, à la place de cases et mots) : la partie enchaîne plusieurs manches,
- *                 chacune avec ses propres cases ; un écran annonce la manche suivante.
+ *                 chacune avec ses propres cases (et, si on veut, son propre mode lecture ou écoute) ;
+ *                 un écran annonce la manche suivante.
  * }
  */
 function lancerJeuTri(config) {
@@ -40,13 +41,18 @@ function lancerJeuTri(config) {
   document.title = config.titre;
   // Page de la semaine où revenir avec le bouton ⌂ (sinon la page d'accueil).
   const accueil = config.accueil || '../../index.html';
-  // Jeu de lecture : le mot est écrit sur la carte, sans bouton pour l'écouter.
-  const lecture = !!config.lecture;
   // Mot à trou sous la photo (ex. « la l__pe ») : l'enfant choisit ce qui manque.
   const trous = !!config.trous;
   // Sans manches, le jeu est une seule manche avec les cases et les mots de la configuration.
   const manches = config.manches || [{ cases: config.cases, mots: config.mots }];
   const tousLesMots = manches.flatMap(m => m.mots);
+  // Jeu de lecture : le mot est écrit sur la carte, sans bouton pour l'écouter.
+  // Chaque manche peut choisir son mode (lecture: true ou false), sinon celui du jeu.
+  const lectureDe = manche => manche.lecture ?? !!config.lecture;
+  const avecLecture = manches.some(lectureDe);
+  const avecEcoute = manches.some(m => !lectureDe(m));
+  const mixte = avecLecture && avecEcoute;
+  let lecture = lectureDe(manches[0]);
   document.body.innerHTML = `
     <div class="jeu">
       <header class="bandeau">
@@ -57,21 +63,21 @@ function lancerJeuTri(config) {
 
       <main class="scene">
         <div class="emplacement-carte">
-          <div class="carte${lecture ? ' carte-lecture' : trous ? ' carte-trou' : ''}" aria-live="polite">${lecture ? '<div class="mot-carte"></div>' : '<img alt="">' + (trous ? '<div class="mot-trou"></div>' : '')}</div>
-          ${lecture ? '' : `<button class="bouton-son" aria-label="Réécouter le mot">${ICONE_SON}</button>`}
+          <div class="carte${trous ? ' carte-trou' : ''}" aria-live="polite">${avecLecture ? '<div class="mot-carte"></div>' : ''}${avecEcoute ? '<img alt="">' + (trous ? '<div class="mot-trou"></div>' : '') : ''}</div>
+          ${avecEcoute ? `<button class="bouton-son" aria-label="Réécouter le mot">${ICONE_SON}</button>` : ''}
         </div>
       </main>
 
       <section class="cases"></section>
 
-      ${lecture ? '<div class="photo-gagnee cache" aria-hidden="true"><img alt=""><span></span></div>' : ''}
+      ${avecLecture ? '<div class="photo-gagnee cache" aria-hidden="true"><img alt=""><span></span></div>' : ''}
 
       <div class="ecran" id="ecran-debut">
         <div class="boite">
           <h2>${config.titre}</h2>
           <p>${config.consigne}</p>
-          ${lecture ? '' : `<p class="petit">Appuie sur ${ICONE_SON.replace('<svg', '<svg class="inline"')} pour réécouter le mot.</p>`}
-          ${Ecole.syntheseDispo || lecture ? '' :'<p class="alerte">Ce navigateur ne sait pas lire les mots à voix haute. Essaie avec Chrome ou Edge.</p>'}
+          ${avecEcoute ? `<p class="petit">Appuie sur ${ICONE_SON.replace('<svg', '<svg class="inline"')} pour réécouter le mot.</p>` : ''}
+          ${Ecole.syntheseDispo || !avecEcoute ? '' :'<p class="alerte">Ce navigateur ne sait pas lire les mots à voix haute. Essaie avec Chrome ou Edge.</p>'}
           <button class="gros-bouton" id="commencer">Commencer</button>
         </div>
       </div>
@@ -102,6 +108,16 @@ function lancerJeuTri(config) {
   const carte = $('.carte');
   const imageCarte = $('.carte img');
   const progression = $('.progression');
+
+  // Montre la carte de lecture (mot écrit) ou d'écoute (photo + bouton son) selon la manche.
+  function appliquerMode(n) {
+    lecture = lectureDe(manches[n]);
+    carte.classList.toggle('carte-lecture', lecture);
+    if (!mixte) return;
+    $('.mot-carte').style.display = lecture ? '' : 'none';
+    imageCarte.style.display = lecture ? 'none' : '';
+    $('.bouton-son').style.display = lecture ? 'none' : '';
+  }
 
   // ----- Construction des cases (refaite à chaque manche) -----
   let cases = [];
@@ -177,6 +193,7 @@ function lancerJeuTri(config) {
   }
 
   function commencerManche(n) {
+    appliquerMode(n);
     construireCases(manches[n].cases);
     // Avec plusieurs manches, le bandeau rappelle la manche en cours (ex. « La lettre o »).
     if (manches[n].nom) $('.bandeau h1').textContent = manches[n].nom;
@@ -236,7 +253,7 @@ function lancerJeuTri(config) {
 
   // L'animation d'apparition bloquerait le déplacement : on la retire dès qu'elle est finie.
   carte.addEventListener('animationend', () => carte.classList.remove('apparait'));
-  if (!lecture) $('.bouton-son').addEventListener('click', direMot);
+  if (avecEcoute) $('.bouton-son').addEventListener('click', direMot);
 
   function bonneReponse(cible) {
     Ecole.bruitage('bravo');
@@ -295,7 +312,7 @@ function lancerJeuTri(config) {
 
     const aRevoir = liste.filter((_, i) => resultats[i] > 0);
     $('.a-revoir').innerHTML = aRevoir.length
-      ? `<p>${lecture ? 'Mots à relire (touche-les pour les entendre)' : 'Mots à réécouter'} :</p><div class="liste-revoir"></div>`
+      ? `<p>${mixte ? 'Mots à revoir (touche-les pour les entendre)' : lecture ? 'Mots à relire (touche-les pour les entendre)' : 'Mots à réécouter'} :</p><div class="liste-revoir"></div>`
       : '';
     aRevoir.forEach(m => {
       const b = document.createElement('button');
@@ -318,6 +335,7 @@ function lancerJeuTri(config) {
   $('#rejouer').addEventListener('click', nouvellePartie);
 
   // Les cases de la première manche sont visibles derrière l'écran de départ.
+  appliquerMode(0);
   construireCases(manches[0].cases);
   if (manches[0].nom) $('.bandeau h1').textContent = manches[0].nom;
 

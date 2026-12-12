@@ -1,12 +1,14 @@
 /*
- * Jeu d'ÉCOUTE « Les lettres h, o et a » (semaine 13, révisions de la période 2).
+ * Jeu « Les lettres h, o et a » (semaine 13, révisions de la période 2).
  * Trois manches à la suite, une par lettre, avec les valeurs vues dans les lectures 7 à 12 :
  *   La lettre h : ch → [ch], ph → [f], h tout seul → on ne l'entend pas
  *   La lettre o : o → [o], ou → [ou], oi → [oua], oin → [ouin]
  *   La lettre a : a → [a], au/eau → [o], ai → [è], ain → [in], an/am → [an]
- * La photo est montrée et la voix dit le mot : l'enfant le range selon ce qu'il entend.
- * (Le dossier s'appelle encore lecture-h-o-a : ne pas le renommer, les paperboards de la maîtresse y renvoient.)
- * Le mot écrit n'apparaît qu'une fois la photo rangée, sous sa vignette.
+ * Manches du h et du o (ÉCOUTE) : la photo est montrée et la voix dit le mot ; l'enfant le range
+ *   selon ce qu'il entend. Le mot écrit n'apparaît qu'une fois la photo rangée, sous sa vignette.
+ * Manche du a (LECTURE, lecture: true) : à l'oreille, « le seau » ne fait pas travailler la lettre a ;
+ *   le mot est donc écrit, sans voix, l'enfant le lit et le range ; la photo apparaît une fois rangé.
+ * (Le dossier s'appelle lecture-h-o-a : ne pas le renommer, les paperboards de la maîtresse y renvoient.)
  * Manche du h : chaque case montre la lettre, puis l'oreille et le son (comme en semaine 7).
  * Manches du o et du a : les cases montrent seulement le son entendu.
  * Dans une manche, chaque mot ne fait entendre qu'un seul des sons de ses cases.
@@ -18,7 +20,7 @@
 lancerJeuTri({
   titre: 'Les lettres h, o et a',
   accueil: '../../semaine-13.html',
-  consigne: "Trois manches : la lettre h, puis la lettre o, puis la lettre a. Écoute bien le mot : qu'est-ce que tu entends ? Fais glisser la photo dans la bonne case : le mot écrit apparaîtra !",
+  consigne: "Trois manches : la lettre h, puis la lettre o, puis la lettre a. Qu'est-ce que tu entends dans le mot ? Fais glisser la carte dans la bonne case !",
   dossierImages: '../../images/cartes/',
 
   manches: [
@@ -61,7 +63,8 @@ lancerJeuTri({
     },
     {
       nom: 'La lettre a',
-      consigne: "Écoute bien le mot : entends-tu [a], [o], [è], [in] ou [an] ?",
+      lecture: true, // le mot est écrit, sans voix : il faut le lire
+      consigne: "Cette fois, lis le mot tout seul ! Entends-tu [a], [o], [è], [in] ou [an] ? Fais glisser le mot dans la bonne case : sa photo apparaîtra !",
       cases: [
         { id: 'a',   entendu: '[a]',  couleur: '#e76f51' },
         { id: 'au',  entendu: '[o]',  couleur: '#3a86ff' },
