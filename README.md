@@ -14,6 +14,7 @@ semaine-9.html              jeux de la semaine 9
 semaine-10.html             jeux de la semaine 10
 semaine-11.html             jeux de la semaine 11
 semaine-12.html             jeux de la semaine 12
+semaine-13.html             jeux de la semaine 13 (révisions de la période 2)
 css/commun.css              styles communs
 js/commun.js                voix, bruitages, glisser-déposer
 js/jeu-tri.js               moteur réutilisable « ranger des images dans des cases »
@@ -71,6 +72,11 @@ jeux/lettres-desordre-s12-1/ semaine 12 : le tambour, la lampe, une orange, une 
 jeux/lettres-desordre-s12-2/ semaine 12 : une chanson, il chante, il est grand, il mange
 jeux/mots-meles-s12/        semaine 12 : mots mêlés avec les 8 mots de la dictée
 jeux/mots-croises-s12/      semaine 12 : mots croisés avec les 8 mots de la dictée
+jeux/lecture-h-o-a/         semaine 13 (révisions période 2) : jeu de LECTURE « Les lettres h, o et a », 3 manches (option manches du moteur de tri)
+jeux/lettres-desordre-s13-1/ semaine 13 : la peau, une aile, la plaine, sauvage
+jeux/lettres-desordre-s13-2/ semaine 13 : soudain, loin, un champ, elle cherche (phrases lues pour les mots abstraits)
+jeux/mots-meles-s13/        semaine 13 : mots mêlés avec les 8 mots de la dictée
+jeux/mots-croises-s13/      semaine 13 : mots croisés avec les 8 mots de la dictée
 credits.html                auteurs et licences des photos
 ```
 

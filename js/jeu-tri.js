@@ -15,6 +15,10 @@
  *   (variante de case : { id: 'a', entendu: '[a]', couleur: ... } affiche seulement une oreille et le son entendu)
  *   trous: true   (facultatif) sous la photo, le mot est écrit avec un trou : { mot: 'la lampe', trou: 'la l__pe', ... }
  *                 (les « __ » deviennent une case vide) ; l'enfant range la photo selon ce qui manque (ex. an ou am).
+ *   (variante de case : { id: 'h', entendu: null, ... } affiche une oreille barrée : on n'entend rien)
+ *   manches: [ { nom: 'La lettre h', consigne: '…', cases: [...], mots: [...] }, ... ]
+ *                 (facultatif, à la place de cases et mots) : la partie enchaîne plusieurs manches,
+ *                 chacune avec ses propres cases ; un écran annonce la manche suivante.
  * }
  */
 function lancerJeuTri(config) {
@@ -40,6 +44,9 @@ function lancerJeuTri(config) {
   const lecture = !!config.lecture;
   // Mot à trou sous la photo (ex. « la l__pe ») : l'enfant choisit ce qui manque.
   const trous = !!config.trous;
+  // Sans manches, le jeu est une seule manche avec les cases et les mots de la configuration.
+  const manches = config.manches || [{ cases: config.cases, mots: config.mots }];
+  const tousLesMots = manches.flatMap(m => m.mots);
   document.body.innerHTML = `
     <div class="jeu">
       <header class="bandeau">
@@ -69,6 +76,15 @@ function lancerJeuTri(config) {
         </div>
       </div>
 
+      <div class="ecran cache" id="ecran-manche">
+        <div class="boite">
+          <p class="petit">Bravo ! Maintenant :</p>
+          <h2></h2>
+          <p class="consigne-manche"></p>
+          <button class="gros-bouton" id="continuer">Continuer</button>
+        </div>
+      </div>
+
       <div class="ecran cache" id="ecran-fin">
         <div class="boite">
           <div class="etoiles"></div>
@@ -87,19 +103,26 @@ function lancerJeuTri(config) {
   const imageCarte = $('.carte img');
   const progression = $('.progression');
 
-  // ----- Construction des cases -----
-  // Une colonne par case (3 cases restent sur une ligne même sur écran étroit).
-  const nbCases = config.cases.length;
-  $('.cases').style.setProperty('--nb-cases', nbCases);
-  $('.cases').style.setProperty('--nb-cases-etroit', nbCases <= 3 ? nbCases : 2);
-  const cases = config.cases.map(c => {
+  // ----- Construction des cases (refaite à chaque manche) -----
+  let cases = [];
+  function construireCases(definitions) {
+    $('.cases').innerHTML = '';
+    // Une colonne par case (3 cases restent sur une ligne même sur écran étroit).
+    const nbCases = definitions.length;
+    $('.cases').style.setProperty('--nb-cases', nbCases);
+    $('.cases').style.setProperty('--nb-cases-etroit', nbCases <= 3 ? nbCases : 2);
+    cases = definitions.map(creerCase);
+  }
+
+  function creerCase(c) {
     const el = document.createElement('div');
     el.className = 'case';
     el.style.setProperty('--couleur', c.couleur);
+    // entendu: null → oreille barrée (lettre muette : on n'entend rien)
     const titre = 'entendu' in c
       ? `<div class="titre-case titre-son">
-           ${iconeOreille(false)}
-           <span class="son-entendu">${c.entendu}</span>
+           ${iconeOreille(!c.entendu)}
+           ${c.entendu ? `<span class="son-entendu">${c.entendu}</span>` : ''}
          </div>`
       : 'prononce' in c
       ? `<div class="titre-case titre-son">
@@ -111,7 +134,7 @@ function lancerJeuTri(config) {
     el.innerHTML = `${titre}<div class="contenu"></div>`;
     $('.cases').appendChild(el);
     return { ...c, el, contenu: el.querySelector('.contenu') };
-  });
+  }
 
   function caseSous(x, y) {
     return cases.find(c => {
@@ -139,14 +162,39 @@ function lancerJeuTri(config) {
     }).join('');
   }
 
+  // Numéro de la manche de chaque mot de la liste.
+  let mancheDuMot = [];
+
   function nouvellePartie() {
-    liste = Ecole.melanger(config.mots);
+    // Les mots de chaque manche sont mélangés, mais les manches restent dans l'ordre.
+    const melanges = manches.map(m => Ecole.melanger(m.mots));
+    liste = melanges.flat();
+    mancheDuMot = melanges.flatMap((mots, n) => mots.map(() => n));
     rang = 0;
     resultats = [];
-    cases.forEach(c => { c.contenu.innerHTML = ''; });
     $('#ecran-fin').classList.add('cache');
+    commencerManche(0);
+  }
+
+  function commencerManche(n) {
+    construireCases(manches[n].cases);
+    // Avec plusieurs manches, le bandeau rappelle la manche en cours (ex. « La lettre o »).
+    if (manches[n].nom) $('.bandeau h1').textContent = manches[n].nom;
     montrerMot();
   }
+
+  function annoncerManche(n) {
+    const ecran = $('#ecran-manche');
+    ecran.querySelector('h2').textContent = manches[n].nom;
+    ecran.querySelector('.consigne-manche').textContent = manches[n].consigne || '';
+    ecran.classList.remove('cache');
+    Ecole.dire('Bravo ! Maintenant : ' + manches[n].nom);
+  }
+
+  $('#continuer').addEventListener('click', () => {
+    $('#ecran-manche').classList.add('cache');
+    commencerManche(mancheDuMot[rang]);
+  });
 
   function montrerMot() {
     erreursMot = 0;
@@ -214,8 +262,9 @@ function lancerJeuTri(config) {
     setTimeout(() => {
       if (grande) grande.classList.add('cache');
       rang++;
-      if (rang < liste.length) montrerMot();
-      else finDePartie();
+      if (rang >= liste.length) finDePartie();
+      else if (mancheDuMot[rang] !== mancheDuMot[rang - 1]) annoncerManche(mancheDuMot[rang]);
+      else montrerMot();
     }, grande ? 1600 : 900);
   }
 
@@ -268,6 +317,10 @@ function lancerJeuTri(config) {
   });
   $('#rejouer').addEventListener('click', nouvellePartie);
 
+  // Les cases de la première manche sont visibles derrière l'écran de départ.
+  construireCases(manches[0].cases);
+  if (manches[0].nom) $('.bandeau h1').textContent = manches[0].nom;
+
   // Précharge les images pour un affichage instantané.
-  config.mots.forEach(m => { new Image().src = config.dossierImages + m.image; });
+  tousLesMots.forEach(m => { new Image().src = config.dossierImages + m.image; });
 }
