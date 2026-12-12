@@ -1,12 +1,14 @@
 /*
- * Jeu de LECTURE « Les lettres h, o et a » (semaine 13, révisions de la période 2).
+ * Jeu d'ÉCOUTE « Les lettres h, o et a » (semaine 13, révisions de la période 2).
  * Trois manches à la suite, une par lettre, avec les valeurs vues dans les lectures 7 à 12 :
  *   La lettre h : ch → [ch], ph → [f], h tout seul → on ne l'entend pas
  *   La lettre o : o → [o], ou → [ou], oi → [oua], oin → [ouin]
  *   La lettre a : a → [a], au/eau → [o], ai → [è], ain → [in], an/am → [an]
- * Seul le mot écrit est montré (pas de voix) : l'enfant le lit et le range selon ce qu'il entend.
- * Une fois rangé dans la bonne case, la photo apparaît ; l'enfant peut la toucher pour entendre le mot.
- * Les cases montrent seulement le son entendu (pas l'écriture), sinon il suffirait de comparer les lettres.
+ * La photo est montrée et la voix dit le mot : l'enfant le range selon ce qu'il entend.
+ * (Le dossier s'appelle encore lecture-h-o-a : ne pas le renommer, les paperboards de la maîtresse y renvoient.)
+ * Le mot écrit n'apparaît qu'une fois la photo rangée, sous sa vignette.
+ * Manche du h : chaque case montre la lettre, puis l'oreille et le son (comme en semaine 7).
+ * Manches du o et du a : les cases montrent seulement le son entendu.
  * Dans une manche, chaque mot ne fait entendre qu'un seul des sons de ses cases.
  * Attention aux petits mots dans la manche du a : « la » fait entendre [a], « un » presque [in]
  * → on écrit le, une, du.
@@ -16,18 +18,17 @@
 lancerJeuTri({
   titre: 'Les lettres h, o et a',
   accueil: '../../semaine-13.html',
-  consigne: "Trois manches : la lettre h, puis la lettre o, puis la lettre a. Lis le mot : qu'est-ce que tu entends ? Fais glisser le mot dans la bonne case : sa photo apparaîtra !",
+  consigne: "Trois manches : la lettre h, puis la lettre o, puis la lettre a. Écoute bien le mot : qu'est-ce que tu entends ? Fais glisser la photo dans la bonne case : le mot écrit apparaîtra !",
   dossierImages: '../../images/cartes/',
-  lecture: true,
 
   manches: [
     {
       nom: 'La lettre h',
       consigne: "ch se dit [ch], ph se dit [f], et h tout seul ne s'entend pas : c'est l'oreille barrée !",
       cases: [
-        { id: 'ch', entendu: '[ch]', couleur: '#e76f51' },
-        { id: 'ph', entendu: '[f]',  couleur: '#2a9d8f' },
-        { id: 'h',  entendu: null,   couleur: '#9b5de5' }, // oreille barrée : h muet
+        { id: 'ch', lettre: 'ch', prononce: '[ch]', couleur: '#e76f51' },
+        { id: 'ph', lettre: 'ph', prononce: '[f]',  couleur: '#2a9d8f' },
+        { id: 'h',  lettre: 'h',  prononce: null,   couleur: '#9b5de5' }, // oreille barrée : h muet
       ],
       mots: [
         { mot: 'une branche',  image: 'branche.jpg',  case: 'ch' },
@@ -40,7 +41,7 @@ lancerJeuTri({
     },
     {
       nom: 'La lettre o',
-      consigne: "Lis bien le mot : entends-tu [o], [ou], [oua] ou [ouin] ?",
+      consigne: "Écoute bien le mot : entends-tu [o], [ou], [oua] ou [ouin] ?",
       cases: [
         { id: 'o',   entendu: '[o]',    couleur: '#3a86ff' },
         { id: 'ou',  entendu: '[ou]',   couleur: '#e76f51' },
@@ -60,7 +61,7 @@ lancerJeuTri({
     },
     {
       nom: 'La lettre a',
-      consigne: "Lis bien le mot : entends-tu [a], [o], [è], [in] ou [an] ?",
+      consigne: "Écoute bien le mot : entends-tu [a], [o], [è], [in] ou [an] ?",
       cases: [
         { id: 'a',   entendu: '[a]',  couleur: '#e76f51' },
         { id: 'au',  entendu: '[o]',  couleur: '#3a86ff' },
