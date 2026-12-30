@@ -15,6 +15,7 @@ semaine-10.html             jeux de la semaine 10
 semaine-11.html             jeux de la semaine 11
 semaine-12.html             jeux de la semaine 12
 semaine-13.html             jeux de la semaine 13 (révisions de la période 2)
+semaine-13bis.html          jeux de la semaine 13 bis
 css/commun.css              styles communs
 js/commun.js                voix, bruitages, glisser-déposer
 js/jeu-tri.js               moteur réutilisable « ranger des images dans des cases »
@@ -77,6 +78,12 @@ jeux/lettres-desordre-s13-1/ semaine 13 : la peau, une aile, la plaine, sauvage
 jeux/lettres-desordre-s13-2/ semaine 13 : soudain, loin, un champ, elle cherche (phrases lues pour les mots abstraits)
 jeux/mots-meles-s13/        semaine 13 : mots mêlés avec les 8 mots de la dictée
 jeux/mots-croises-s13/      semaine 13 : mots croisés avec les 8 mots de la dictée
+jeux/in-im/                 semaine 13 bis : jeu « in ou im ? », 23 mots (photo + mot à trou, comme an-am)
+jeux/lettres-desordre-s13bis-1/ semaine 13 bis : un jardin, un lutin, un lapin, un chemin
+jeux/lettres-desordre-s13bis-2/ semaine 13 bis : le singe, le voisin, un timbre, un dessin
+jeux/lettres-desordre-s13bis-3/ semaine 13 bis : le matin, inviter, enfin, important (phrases lues pour les mots abstraits)
+jeux/mots-meles-s13bis/     semaine 13 bis : mots mêlés avec les 12 mots de la dictée
+jeux/mots-croises-s13bis/   semaine 13 bis : mots croisés avec les 12 mots de la dictée
 credits.html                auteurs et licences des photos
 ```
 
