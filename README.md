@@ -79,9 +79,9 @@ jeux/lettres-desordre-s13-2/ semaine 13 : soudain, loin, un champ, elle cherche 
 jeux/mots-meles-s13/        semaine 13 : mots mêlés avec les 8 mots de la dictée
 jeux/mots-croises-s13/      semaine 13 : mots croisés avec les 8 mots de la dictée
 jeux/in-im/                 semaine 13 bis : jeu « in ou im ? », 23 mots (photo + mot à trou, comme an-am)
-jeux/lettres-desordre-s13bis-1/ semaine 13 bis : un jardin, un lutin, un lapin, un chemin
-jeux/lettres-desordre-s13bis-2/ semaine 13 bis : le singe, le voisin, un timbre, un dessin
-jeux/lettres-desordre-s13bis-3/ semaine 13 bis : le matin, inviter, enfin, important (phrases lues pour les mots abstraits)
+jeux/lettres-desordre-s13bis-1/ semaine 13 bis : un jardin, un lutin, le singe, le voisin (colonne 1 de la fiche)
+jeux/lettres-desordre-s13bis-2/ semaine 13 bis : important, un timbre, inviter, enfin (colonne 2)
+jeux/lettres-desordre-s13bis-3/ semaine 13 bis : le matin, un lapin, un chemin, un dessin (colonne 3)
 jeux/mots-meles-s13bis/     semaine 13 bis : mots mêlés avec les 12 mots de la dictée
 jeux/mots-croises-s13bis/   semaine 13 bis : mots croisés avec les 12 mots de la dictée
 credits.html                auteurs et licences des photos

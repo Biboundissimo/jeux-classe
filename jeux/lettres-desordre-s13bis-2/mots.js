@@ -1,10 +1,10 @@
 /*
- * Jeu « Les lettres en désordre 2 » de la semaine 13 bis (mots de la dictée : in et im).
+ * Jeu « Les lettres en désordre 2 » de la semaine 13 bis (mots de la dictée : in et im, colonne 2 de la fiche).
  * avant : petit mot affiché devant, déjà dans l'ordre et qu'on ne peut pas déplacer (facultatif).
  * dire  : phrase lue à voix haute à la place du mot, pour les mots difficiles à montrer en photo.
  * Photos : Wikimedia Commons (auteurs et licences dans credits.html à la racine du site).
  *
- * Pour utiliser la voix de la maîtresse : ajouter  son: 'sons/singe.mp3'  au mot.
+ * Pour utiliser la voix de la maîtresse : ajouter  son: 'sons/timbre.mp3'  au mot.
  */
 lancerJeuLettres({
   titre: 'Les lettres en désordre 2',
@@ -15,9 +15,9 @@ lancerJeuLettres({
   mouvementsMin: 2,
 
   mots: [
-    { mot: 'singe',  image: 'singe.jpg',  avant: 'le' },
-    { mot: 'voisin', image: 'voisin.jpg', avant: 'le', dire: "Le voisin habite la maison d'à côté." },
+    { mot: 'important', image: 'important.jpg', avant: "c'est", dire: "Se laver les mains, c'est important." },
     { mot: 'timbre', image: 'timbre.jpg', avant: 'un' },
-    { mot: 'dessin', image: 'dessin.jpg', avant: 'un' },
+    { mot: 'inviter',   image: 'inviter.jpg',                   dire: 'Elle va inviter ses amis à son anniversaire.' },
+    { mot: 'enfin',     image: 'enfin.jpg',                     dire: 'Enfin, les vacances !' },
   ],
 });

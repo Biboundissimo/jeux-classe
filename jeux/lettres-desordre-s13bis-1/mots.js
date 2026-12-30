@@ -1,5 +1,5 @@
 /*
- * Jeu « Les lettres en désordre 1 » de la semaine 13 bis (mots de la dictée : in et im).
+ * Jeu « Les lettres en désordre 1 » de la semaine 13 bis (mots de la dictée : in et im, colonne 1 de la fiche).
  * avant : petit mot affiché devant, déjà dans l'ordre et qu'on ne peut pas déplacer (facultatif).
  * dire  : phrase lue à voix haute à la place du mot, pour les mots difficiles à montrer en photo.
  * Photos : Wikimedia Commons (auteurs et licences dans credits.html à la racine du site).
@@ -17,7 +17,7 @@ lancerJeuLettres({
   mots: [
     { mot: 'jardin', image: 'jardin.jpg',           avant: 'un' },
     { mot: 'lutin',  image: 'lutin.jpg',            avant: 'un' },
-    { mot: 'lapin',  image: '../animaux/lapin.jpg', avant: 'un' },
-    { mot: 'chemin', image: 'chemin.jpg',           avant: 'un' },
+    { mot: 'singe',  image: 'singe.jpg',  avant: 'le' },
+    { mot: 'voisin', image: 'voisin.jpg', avant: 'le', dire: "Le voisin habite la maison d'à côté." },
   ],
 });
